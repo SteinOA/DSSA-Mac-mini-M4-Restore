@@ -1,0 +1,32 @@
+# DSSA — Mac mini M4 restore from Windows
+
+Private engineering evaluation, maintained by **Stein Aune / DSSA**.
+
+A Mac mini M4 (2024, Mac16,10) with an empty **2 TB SSD expansion module from Expand Mac mini / Fyde Innovations LTD** was successfully restored directly from a Windows x64 PC to **macOS Sequoia 15.6.1, build 24G90**. The Mac subsequently booted into Setup Assistant and its owner began language and user setup.
+
+The successful restore took **10 minutes 55 seconds**, excluding preparation and firmware download. It returned exit code 0 and completed 133 reported restore checkpoints without a nonzero result. See [the verified case](docs/VERIFIED-CASE.md) and [the compact evidence record](evidence/verified-case.json).
+
+## What is being shared
+
+This is a clean source package for review by the SSD supplier. It builds on [RestoreKit](https://github.com/fcjr/restorekit) and the libimobiledevice stack. DSSA's work addresses the Windows USB-mode transitions, strict restore identity handling and native private-mux connection used in this particular case. Existing upstream work and licenses are retained.
+
+- `engine/`: flattened source, including the required native libraries.
+- `docs/TECHNICAL-NOTES.md`: the fixes and their limits.
+- `docs/VALIDATION.md`: evidence separated by tested artifact and test environment.
+- `docs/BUILD.md`: build and pure-data test instructions.
+- `evidence/`: compact results without device serials, ECIDs or PC inventories.
+- `tests/` and `.github/workflows/`: synthetic identity tests; no physical restore in CI.
+
+The original successful build was restricted to one owner's device. This new evaluation source replaces those personal values with an explicit per-run target policy. **The new generalized source has not been used for a physical restore.** The earlier hardware success does not validate it on additional PCs or Macs.
+
+## Evaluation boundary
+
+Target: **Mac mini M4, Mac16,10**, with the firmware version above. M4 Pro, Mac Studio/Ultra, other capacities and other macOS versions have not been validated by DSSA.
+
+This is an engineering pilot, not a consumer installer. It does not include a ready-to-install driver package, a signing certificate, a private key, a firmware image or the original personalized executable. Windows driver deployment, cleanup after interruptions and first-use behavior on other PCs still need product testing. Read the technical notes before running any restore command: restore erases the target Mac.
+
+The repository remains private. No supplier access has been granted yet. Its GitHub owner will arrange access for the supplier's named GitHub account. There is no automatic release or publication workflow.
+
+## Credits and licensing
+
+RestoreKit is by Frank Chiarulli Jr. (`fcjr`). See [NOTICE](NOTICE), [the original notice](engine/NOTICE), and the license files retained with every native dependency. RestoreKit's source is Apache-2.0; Windows executables statically linking usbmuxd are combined works conveyed under GPL-3.0. DSSA branding does not replace upstream copyrights. No compiled executable is distributed in this evaluation package.

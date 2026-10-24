@@ -1,0 +1,30 @@
+{
+  "Scope": "Private DSSA engineering pilot; pure data only",
+  "Flags": "-std=c11 -Wall -Wextra -Werror -O2",
+  "Results": [
+    {
+      "Name": "fixtures",
+      "CompileExit": 0,
+      "RunExit": 0,
+      "Output": "dynamic restore identity fixtures passed: two synthetic targets, no USB access"
+    },
+    {
+      "Name": "oracle",
+      "CompileExit": 0,
+      "RunExit": 0,
+      "Output": "independent synthetic identity oracle passed: accepted=12394 rejected=47606 cases=60000"
+    }
+  ],
+  "SyntheticEcids": [
+    "0123456789ABCDEF",
+    "FEDCBA9876543210"
+  ],
+  "OracleCases": 60000,
+  "Accepted": 12394,
+  "Rejected": 47606,
+  "HardwareCalls": 0,
+  "DriverOrTrustChanges": 0,
+  "OriginalKnownGoodSourceModified": false,
+  "IntegrationPending": "usb.c and Rust/CFFI caller changes owned by coordinator",
+  "NoPhysicalRestoreTestPerformed": true
+}
