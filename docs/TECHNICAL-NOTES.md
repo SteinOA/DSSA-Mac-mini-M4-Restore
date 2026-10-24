@@ -12,7 +12,9 @@ Microsoft documents that [`getenv` reads CRT environment state](https://learn.mi
 
 ## Clean engineering revision
 
-The original one-device build is kept separately. This package removes that owner's hardcoded device identities. The Windows pilot requires the operator to supply both the initial controller ECID and the intended M4 SoC ECID. The policy must be armed before the private mux starts; zero does not mean wildcard. A PortDFU transition must remain restricted to that explicit pair. This is deliberately an operator-assisted pilot: automatic safe discovery of the SoC identity is still a product task.
+The original one-device build is kept separately. This package removes that owner's hardcoded device identities. The Windows pilot requires the operator to supply both the initial controller ECID and the intended M4 SoC ECID, plus a local IPSW. It starts only with the M4 PortDFU controller (`PID_F014`) and a distinct target SoC identity. Starting directly in SoC DFU/Recovery is rejected. The CLI and library both check the initial controller before the private mux starts; zero does not mean wildcard. A PortDFU transition remains restricted to that explicit pair.
+
+Only one target Mac should be connected. The operator must independently verify that the supplied controller and SoC identities belong to the same Mac; PortDFU alone does not prove that relationship. This is deliberately an operator-assisted pilot: automatic safe discovery of the SoC identity is still a product task.
 
 The fixed native port and strict descriptor behavior are retained. A fresh Windows build must select the MinGW Windows backend explicitly when configuring the native libraries. The generic upstream driver installer is disabled in this pilot.
 

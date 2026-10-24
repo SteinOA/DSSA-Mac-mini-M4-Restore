@@ -38,3 +38,20 @@ instead of admitting any next Apple ADD. Normalized mux serial is generated only
 from the validated expected identity. Policy clears after mux thread join/cleanup.
 The known-good original work/restorekit-source and physical B592 remain unchanged.
 This engineering pilot has no new physical restore validation.
+
+Initial-stage guard: Windows pilot starts ONLY from PID F014 PortDFU, with decoded
+M4 CPID8132/BDID2A and distinct controller/SoC ECIDs. Both CLI and library validate
+this before arming private USB discovery. Native ADD additionally rejects ordinary
+DFU while the current selected identity is still a distinct controller. The operator
+must independently establish that both ECIDs belong to the same physical Mac; this
+pilot does not automatically derive the pair. Connect only the intended target Mac.
+
+All eight idevicerestore patches applied in order to a disposable source copy with
+exit0 and no fuzz. Offset-only patch relocation is expected after new source guards.
+Log: work/patch-sequence-check/results.json. Full candidate release build and six selected Windows guard tests PASS. All seven
+native dependencies built fresh from candidate sources; no prior archive cache copied.
+Five benign CLI checks PASS, including hidden/disabled setup-driver and early missing
+identity/firmware rejection. The actual production executable was relinked after tests.
+C native start independently rejects missing/identical target identities before any
+discovery. Its regression test omits IPSW too, so even a target-guard regression could
+not reach hardware discovery; it asserts the specific target rejection message.

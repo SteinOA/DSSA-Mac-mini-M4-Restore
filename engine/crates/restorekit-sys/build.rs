@@ -648,7 +648,7 @@ fn emit_link_directives(prefix: &Path) {
         println!("cargo:rustc-link-lib=static=usb-1.0");
         for lib in [
             "setupapi", "ole32", "ws2_32", "crypt32", "secur32", "bcrypt", "iphlpapi", "userenv",
-            "advapi32",
+            "advapi32", "shell32",
         ] {
             println!("cargo:rustc-link-lib=dylib={lib}");
         }

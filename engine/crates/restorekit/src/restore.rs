@@ -272,6 +272,8 @@ pub fn probe_private_mux(progress: ProgressFn) -> Result<()> {
 /// This links libidevicerestore statically; there is no external binary.
 /// Windows runs one attempt using native Apple DFU/KIS and a private final-stage mux. Other hosts
 /// can retry transient transport failures from device detection.
+/// The legacy entry point refuses Windows restores because it has no explicit
+/// SoC identity parameter; Windows callers must use `restore_with_target`.
 pub fn restore(
     ipsw: &Path, ecid: u64, cache_dir: Option<&Path>, mode: Mode,
     verbose: bool, progress: ProgressFn,
@@ -628,6 +630,26 @@ mod tests {
 #[cfg(all(test, target_os = "windows"))]
 mod dssa_target_tests {
     use super::*;
+    #[test]
+    fn native_start_rejects_unarmed_or_identical_targets_before_discovery() {
+        let _lock = RESTORE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        // Deliberately do NOT set an IPSW. Even if this target guard regresses,
+        // native start's existing missing-IPSW check prevents discovery. Assert
+        // the specific target rejection, so that fallback cannot falsely pass.
+        for (controller, soc) in [(0, 0), (1, 0), (0, 2), (1, 1)] {
+            sys::install_log_capture(false);
+            unsafe {
+                let client = sys::idevicerestore_client_new();
+                assert!(!client.is_null());
+                sys::idevicerestore_set_ecid(client, controller);
+                sys::idevicerestore_set_target_soc_ecid(client, soc);
+                let status = sys::idevicerestore_start(client);
+                sys::idevicerestore_client_free(client);
+                assert_eq!(status, -1);
+            }
+            assert!(sys::error_tail(5).contains("DSSA requires explicit distinct controller and SoC ECIDs before device discovery"));
+        }
+    }
     #[test]
     fn portdfu_policy_rejects_cross_stage_and_wrong_model() {
         let controller = 0x0123456789abcdef;

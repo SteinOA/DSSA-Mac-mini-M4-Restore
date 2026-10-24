@@ -8,6 +8,7 @@
 | Supplier | Expand Mac mini |
 | Supplier operator | Fyde Innovations LTD |
 | Host | Windows x64 PC, native Windows restore executable |
+| Apple Devices package observed | 1.1540.24088.0, x64; this is the tested configuration, not a minimum-version claim |
 | Firmware | UniversalMac_15.6.1_24G90_Restore.ipsw |
 | Installed macOS | Sequoia 15.6.1, build 24G90 |
 | Restore date | 24 October 2026, Europe/Oslo |

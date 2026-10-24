@@ -340,15 +340,6 @@ static void irecv_event_cb(const irecv_device_event_t* event, void *userdata)
 			mutex_unlock(&client->device_event_mutex);
 		}
 	} else if (event->type == IRECV_DEVICE_REMOVE) {
-        if (client->target_soc_ecid) {
-            unsigned int cpid = event->device_info->cpid;
-            unsigned int bdid = event->device_info->bdid;
-            if (event->mode == IRECV_K_PORT_DFU_MODE) {
-                cpid = (bdid >> 8) & 0xffff;
-                bdid = (bdid >> 24) & 0xff;
-            }
-            if (cpid != 0x8132 || bdid != 0x2a) return;
-        }
 		if (client->ecid && event->device_info->ecid == client->ecid) {
 			mutex_lock(&client->device_event_mutex);
 			client->mode = MODE_UNKNOWN;
@@ -375,6 +366,15 @@ int idevicerestore_start(struct idevicerestore_client_t* client)
 	if (!client) {
 		return -1;
 	}
+
+#ifdef _WIN32
+    /* The DSSA Windows entry point never permits the upstream zero-ECID
+     * discovery fallback, including for direct CFFI callers. */
+    if (!client->ecid || !client->target_soc_ecid || client->ecid == client->target_soc_ecid) {
+        logger(LL_ERROR, "DSSA requires explicit distinct controller and SoC ECIDs before device discovery.\n");
+        return -1;
+    }
+#endif
 
 	if ((client->flags & FLAG_LATEST) && (client->flags & FLAG_CUSTOM)) {
 		logger(LL_ERROR, "FLAG_LATEST cannot be used with FLAG_CUSTOM.\n");
