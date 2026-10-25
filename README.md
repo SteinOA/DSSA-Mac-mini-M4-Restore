@@ -1,5 +1,7 @@
 # DSSA — Mac mini M4 restore from Windows
 
+**Security review required:** dependency scans report known advisory matches. Read the [actual scan results and remaining work](docs/SECURITY-REVIEW-2026-10-25.md) before building or distributing a new customer release.
+
 ## Before opening the Mac: backup, Activation Lock, and data loss
 
 **This procedure is intended to restore macOS onto an empty replacement SSD. It is not a data-preserving upgrade, cloning tool, or data-recovery procedure. A complete DFU restore erases all data on the target Mac's installed SSD. If the original SSD is installed as the target, its data will also be erased. Back up and verify anything you need before shutting down or replacing the SSD.**
