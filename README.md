@@ -2,6 +2,8 @@
 
 Private engineering evaluation, maintained by **Stein Aune / DSSA**.
 
+**Supplier review: [Start here](docs/START-HERE.md).** This guide gives the reading order, build path, remaining hardware-pilot prerequisites and the steps needed for a beginner-facing Windows application. The intended customer is an ordinary Windows PC owner; this source handover is not yet that finished application.
+
 A Mac mini M4 (2024, Mac16,10) with an empty **2 TB SSD expansion module from Expand Mac mini / Fyde Innovations LTD** was successfully restored directly from a Windows x64 PC to **macOS Sequoia 15.6.1, build 24G90**. The Mac subsequently booted into Setup Assistant and its owner began language and user setup.
 
 The successful restore took **10 minutes 55 seconds**, excluding preparation and firmware download. It returned exit code 0 and completed 133 reported restore checkpoints without a nonzero result. See [the verified case](docs/VERIFIED-CASE.md) and [the compact evidence record](evidence/verified-case.json).
