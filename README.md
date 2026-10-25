@@ -30,3 +30,7 @@ The repository remains private. No supplier access has been granted yet. Its Git
 ## Credits and licensing
 
 RestoreKit is by Frank Chiarulli Jr. (`fcjr`). See [NOTICE](NOTICE), [the original notice](engine/NOTICE), and the license files retained with every native dependency. RestoreKit's source is Apache-2.0; Windows executables statically linking usbmuxd are combined works conveyed under GPL-3.0. DSSA branding does not replace upstream copyrights. No compiled executable is distributed in this evaluation package.
+
+## Post-restore storage test and beginner package
+
+[One storage measurement session and proposed guided Windows package](docs/STORAGE-TEST-AND-USER-PACKAGE.md) records the installed 2 TB Expand Mac mini module, all three measured disks and the limits of the test. A beginner-friendly package with a complete guide is a product goal, not an already validated one-click installer; other SSD modules remain unverified.
