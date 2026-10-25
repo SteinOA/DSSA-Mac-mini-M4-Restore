@@ -48,3 +48,7 @@ RestoreKit is by Frank Chiarulli Jr. (`fcjr`). See [NOTICE](NOTICE), [the origin
 ## Post-restore storage test and beginner package
 
 [One storage measurement session and proposed guided Windows package](docs/STORAGE-TEST-AND-USER-PACKAGE.md) records the installed 2 TB Expand Mac mini module, all three measured disks and the limits of the test. A beginner-friendly package with a complete guide is a product goal, not an already validated one-click installer; other SSD modules remain unverified.
+
+## Security reporting and checks
+
+See the [security policy](SECURITY.md), [scan coverage and limitations](docs/SECURITY-CHECKS.md), and actual [GitHub Actions results](https://github.com/SteinOA/DSSA-Mac-mini-M4-Restore/actions). Configured checks are not evidence of a clean result. Dependency updates are proposed in pull requests and are not automatically merged.
