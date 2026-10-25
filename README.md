@@ -1,5 +1,17 @@
 # DSSA — Mac mini M4 restore from Windows
 
+## Before opening the Mac: backup, Activation Lock, and data loss
+
+**This procedure is intended to restore macOS onto an empty replacement SSD. It is not a data-preserving upgrade, cloning tool, or data-recovery procedure. A complete DFU restore erases all data on the target Mac's installed SSD. If the original SSD is installed as the target, its data will also be erased. Back up and verify anything you need before shutting down or replacing the SSD.**
+
+The [supplier's DIY guide](https://expandmacmini.com/pages/diy-guide) warns that the procedure erases all data on the Mac mini and that data on the original SSD will be inaccessible after replacement and completion of the restore. Do not rely on reinstalling the original SSD as a backup or as a way to recover Apple Account details.
+
+Before opening the Mac, the supplier instructs the owner to know the exact Apple Account email address and to sign out in System Settings. Confirm privately that you can sign in to that account; never send passwords to the supplier, repository, or chat.
+
+[Apple explains Activation Lock and how to disable it](https://support.apple.com/en-ie/102541): turn off Find My Mac in System Settings → your name → iCloud → See All → Find My Mac, authenticating yourself when requested. Activation Lock is separate from FileVault disk encryption. The cited supplier guide does not state that FileVault must be disabled. SSD replacement and this restore tooling cannot bypass Activation Lock.
+
+Complete these checks before shutting down and dismantling the Mac. This documentation update does not change any account, encryption, or security setting.
+
 Private engineering evaluation, maintained by **Stein Aune / DSSA**.
 
 **Supplier review: [Start here](docs/START-HERE.md).** This guide gives the reading order, build path, remaining hardware-pilot prerequisites and the steps needed for a beginner-facing Windows application. The intended customer is an ordinary Windows PC owner; this source handover is not yet that finished application.
