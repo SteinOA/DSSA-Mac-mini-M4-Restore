@@ -17,6 +17,10 @@ The baseline is commit `e164adcee50f50b068a7e26c04ddc509998a69ac` and [scheduled
 
 `number_prefix` 0.4.0 remains a transitive dependency of the CLI's indicatif 0.17.11 progress display. RUSTSEC-2025-0119 is an unmaintained-package warning with no patched version, not one of the 13 vulnerability matches. Replacing the progress-display dependency is separate compatibility work; this warning remains visible and is not ignored in audit configuration.
 
+The two separate dongle firmware lockfiles also retain unmaintained-package warnings for `bare-metal` 0.2.5 (RUSTSEC-2026-0110), `paste` 1.0.15 (RUSTSEC-2024-0436), and `proc-macro-error2` 2.0.1 (RUSTSEC-2026-0173). They are not dependencies of the Windows CLI. No dongle firmware is built or distributed by this change. Any future dongle release needs its own maintenance migration and hardware validation. The audit summary now lists warnings explicitly, even when the vulnerability audit exits zero.
+
+GitHub's repository-level Dependabot alert #1 independently identifies rustls GHSA-2mjx-qc3c-rqvc (medium severity), fixed from 0.23.45. The candidate selects 0.23.46. The alert on the default branch remains open until the fix reaches that branch; a clean PR audit does not close it by itself.
+
 Sources: [XML CPU exhaustion](https://rustsec.org/advisories/RUSTSEC-2026-0194.html), [XML namespace allocations](https://rustsec.org/advisories/RUSTSEC-2026-0195.html), [certificate distrust](https://rustsec.org/advisories/RUSTSEC-2026-0382.html), [root certificates](https://rustsec.org/advisories/RUSTSEC-2026-0381.html), [Tokio I/O safety](https://rustsec.org/advisories/RUSTSEC-2026-0386.html). All advisory IDs and patched ranges were taken from the downloaded baseline RustSec report. Reachability comments are source/feature-tree assessments, not exploit tests.
 
 ## Original archive
