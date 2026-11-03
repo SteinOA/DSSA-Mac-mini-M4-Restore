@@ -4,7 +4,7 @@
 *   **Status:** Proposed
 *   **Dato:** 2026-11-03
 
-> Ikke fysisk testet. Ingen del av dette designet er kjørt på en Mac. Det eneste fysiske resultatet gjelder en tidligere, personlåst programversjon.
+> Metoden er vist én gang: 24. oktober 2026 på én Mac mini M4, med en personlåst programversjon. Det generelle programmet i dette designet er ikke fysisk testet. Det har ny identifisering, ny driverinstallasjon og nye stoppunkter, og disse delene har aldri kjørt på en Mac.
 
 --------------------------------------------------------------------------------
 
@@ -14,11 +14,11 @@ Pilotsettet er en nedlastbar Windows-pakke som lar en erfaren testperson gjenopp
 
 Pakken utvikles i `SteinOA/DSSA-Mac-mini-M4-Restore`, bygges i GitHub Actions og legges ut som en GitHub Release merket som pre-release.
 
-Hensikten er å få svar fra ekte maskinvare på en kontrollert måte. Svarene avgjør om en grafisk veiviser for vanlige brukere kan bygges, og hvordan den må virke.
+Sluttmålet er en åpen pakke på GitHub som folk kan laste ned og bruke fra Windows, når de ikke har en annen Mac. Den er for en tom disk, eller en disk der alt skal slettes, så brukeren må ta eventuell backup først. Pilotsettet er første steg. Åpen utgave kommer etter minst én fullført restore med det generelle programmet, og repoet gjøres offentlig først når Stein gir klarsignal. Pilotens svar avgjør også om en grafisk veiviser kan bygges, og hvordan den må virke.
 
 ## The Problem
 
-En eier av en Mac mini M4 som har satt inn en ny, tom SSD-modul, trenger normalt en annen Mac for å få macOS tilbake. Ikke alle har det. Fra Windows er dette vist én gang: 24. oktober 2026, på én Mac, med et program som var låst til den maskinen og krevde manuell håndtering av drivere og sertifikater.
+En eier av en Mac mini M4 som har satt inn en ny, tom SSD-modul, eller som skal slette disken, trenger normalt en annen Mac for å få macOS tilbake. Ikke alle har det. Fra Windows er dette vist én gang: 24. oktober 2026, på én Mac, med et program som var låst til den maskinen og krevde manuell håndtering av drivere og sertifikater.
 
 Den generelle kildekoden løser ikke dette for andre i dag:
 
@@ -54,7 +54,7 @@ Hvert mål skal kunne kontrolleres uten å hevde at maskinvaren er validert.
 *   Grafisk veiviser. Den vurderes etter pilottrinn A og B.
 *   Vanlige brukere som målgruppe for denne utgaven.
 *   Andre Mac-modeller, kapasiteter eller macOS-versjoner.
-*   Sikring av data. Pakken er beregnet på tom SSD og er ikke et verktøy for kloning eller redning.
+*   Sikring av data. Pakken er for tom SSD eller en disk som skal slettes, og er ikke et verktøy for kloning eller redning. Bruksanvisningen ber om backup før start, og sier at en Mac som ikke starter ofte ikke kan sikkerhetskopieres.
 *   Omgåelse av Aktiveringslås, Secure Boot, SmartScreen eller signaturkontroll.
 *   Medfølgende IPSW eller Apple-drivere.
 *   Noen installasjon, sertifikatendring eller restore på Steins maskiner uten særskilt klarsignal.
