@@ -1,5 +1,7 @@
 # DSSA — Mac mini M4 restore from Windows
 
+**Restore a Mac from a Windows PC:** A complete macOS restore was verified on a Mac mini M4 (2024, Mac16,10) with an empty 2 TB replacement SSD, using a Windows x64 PC without a second Mac. It booted into macOS Setup Assistant. This verifies one hardware case with the original personalized build; the generalized source in this repository still needs its own physical validation. Other Mac models are not validated by DSSA.
+
 **Security review required:** dependency scans report known advisory matches. Read the [actual scan results and remaining work](docs/SECURITY-REVIEW-2026-10-25.md) before building or distributing a new customer release.
 
 ## Before opening the Mac: backup, Activation Lock, and data loss
