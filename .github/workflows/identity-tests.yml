@@ -5,6 +5,9 @@ on:
   push:
     paths:
       - 'engine/crates/restorekit-sys/vendor/usbmuxd/src/restore_identity.h'
+      - 'engine/crates/restorekit-sys/vendor/usbmuxd/src/usb.c'
+      - 'engine/crates/restorekit-sys/vendor/idevicerestore/src/idevicerestore.c'
+      - 'engine/crates/restorekit-sys/patches/**'
       - 'engine/crates/restorekit-sys/vendor/usbmuxd/tests/**'
       - 'tests/**'
       - '.github/workflows/identity-tests.yml'

@@ -105,7 +105,7 @@ preflight ─ driver install ─ DFU-trinn (manuelt)
                      PortDFU F014, eneste Apple-enhet, port notert
                      testeren bekrefter hvilken Mac kabelen går til (D2)
                                  │  sender Ace3-fastvare            ← første skriving
-                     SoC i DFU: festes (samme port, ECID ulik kontrolleren)
+                     SoC i DFU eller KIS (PID 1227 eller 1881): festes (samme port, ECID ulik kontrolleren)
                                  │  sender iBSS, LocalPolicy, iBEC; auto-boot false
                      Recovery ── STOPPUNKT
                        kontrollerer modus, ECID og port på nytt
@@ -123,7 +123,7 @@ preflight ─ driver install ─ DFU-trinn (manuelt)
 
 Dagens krav om to ECID-er på forhånd erstattes av en egen tilstand, `AwaitingFirstSoc`. Null brukes aldri som «ukjent», fordi koden tolker null som at filtrene skal skrus av (`idevicerestore.c:300-313`).
 
-*   Etter at PortDFU-enheten forsvinner, godtas nøyaktig én DFU-enhet med CPID 8132 og BDID 2A, ECID ulik kontrollerens og samme portbane.
+*   Etter at PortDFU-enheten forsvinner, godtas nøyaktig én enhet i DFU- eller KIS-modus (PID 1227 eller 1881; 1881 ble sett i kjøringen 24. oktober) med CPID 8132 og BDID 2A, ECID ulik kontrollerens og samme portbane.
 *   Dukker det opp en annen Apple-enhet, stopper programmet. Da er det uklart hvilken Mac som er målet.
 *   Den festede ECID-en brukes videre til USB-tjenesten på `127.0.0.1:27016`, som bare godtar PID 1905 med den identiteten (`usb.c:926`).
 
