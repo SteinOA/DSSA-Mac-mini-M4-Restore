@@ -139,7 +139,8 @@ Stoppet legges i Recovery, før `recovery_enter_restore` (`idevicerestore.c:1536
 
 ### USB-kontroller
 
-*   Porten leses fra Windows sin `DEVPKEY_Device_LocationPaths`. Hvor stabil den er mellom USB-moduser er ukjent, så `observe` registrerer verdiene før kontrollen gjøres streng.
+*   Porten leses fra Windows sin `DEVPKEY_Device_LocationPaths`, via `nusb`, som også ser en sammensatt enhet som én. Hvor stabil den er mellom USB-moduser er ukjent, så den håndheves ikke ennå. `observe` skal registrere verdiene før kontrollen gjøres streng.
+*   I KIS-modus (PID 1881) har Windows ingen ECID i enhetsoppføringen. Den første SoC-identiteten kommer derfor fra `irecv_event_cb`, og bussen leses bare ved start og ved stoppet i Recovery.
 *   Alle Apple-enheter utenfor målet stopper kjøringen, også en iPhone.
 *   `device::list` kalles ikke mens C-koden kjører, fordi den åpner enheter.
 
@@ -304,7 +305,7 @@ Alt arbeid skjer på grenen `feature/pilotsett` i `SteinOA/DSSA-Mac-mini-M4-Rest
 #### 5. `engine/crates/restorekit/src/bus_guard.rs` (Create)
 
 *   **Type / Scope**: Windows-USB-kontroll.
-*   **Proposed Changes**: Leser Apple-enheter og `DEVPKEY_Device_LocationPaths` med SetupAPI, uten å åpne enhetene. Grensesnitt `BusReader` med ekte og simulert variant.
+*   **Proposed Changes**: Leser Apple-enheter og portbane med `nusb`, uten å åpne enhetene og uten ny avhengighet. Grensesnitt `BusReader` med ekte og simulert variant. Reglene for hele kjøringen ligger i `pilot.rs`.
 
 #### 6. `engine/crates/restorekit/src/firmware/pin.rs` (Create)
 
@@ -319,7 +320,7 @@ Alt arbeid skjer på grenen `feature/pilotsett` i `SteinOA/DSSA-Mac-mini-M4-Rest
 #### 8. `engine/crates/restorekit-sys/patches/idevicerestore/0009-dssa-first-soc-and-gate.patch` (Create)
 
 *   **Type / Scope**: C-endring.
-*   **Proposed Changes**: Tilbakekalling før `recovery_enter_restore`, kalt uten lås, der alt annet enn fortsett betyr avbryt. Festing av første SoC i `irecv_event_cb`, kontroll før Ace3-sending, kontroll av modus og ECID etter pausen, logging av alle feltnavn i maskinvareinfoen (uten verdier), og forsøk på å sette `auto-boot` tilbake ved avbrudd. Eksisterende vern ved `idevicerestore.c:373` endres bare slik at tilstanden er uttrykkelig.
+*   **Proposed Changes**: Etter at slettingen er godkjent, stopper ikke en løs USB-hendelse kjøringen. Tilbakekalling før `recovery_enter_restore`, kalt uten lås, der alt annet enn fortsett betyr avbryt. Festing av første SoC i `irecv_event_cb`, kontroll før Ace3-sending, kontroll av modus og ECID etter pausen, logging av alle feltnavn i maskinvareinfoen (uten verdier), og forsøk på å sette `auto-boot` tilbake ved avbrudd. Eksisterende vern ved `idevicerestore.c:373` endres bare slik at tilstanden er uttrykkelig.
 
 #### 9. `engine/crates/restorekit-sys/src/lib.rs` og `build.rs` (Modify)
 

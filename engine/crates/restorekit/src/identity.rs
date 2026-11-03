@@ -8,10 +8,10 @@
 
 const M4_MINI_CPID: u16 = 0x8132;
 const M4_MINI_BDID: u8 = 0x2a;
-const PID_PORT_DFU: u16 = 0xf014;
-const PID_DFU: u16 = 0x1227;
+pub(crate) const PID_PORT_DFU: u16 = 0xf014;
+pub(crate) const PID_DFU: u16 = 0x1227;
 const PID_KIS: u16 = 0x1881;
-const PID_RECOVERY: u16 = 0x1281;
+pub(crate) const PID_RECOVERY: u16 = 0x1281;
 const PID_RESTORE: u16 = 0x1905;
 
 /// One Apple device on the bus. A composite device counts once, and PortDFU

@@ -86,6 +86,9 @@ pub enum Error {
     #[error("restore failed (exit {status}); last output:\n{log_tail}")]
     RestoreFailed { status: i32, log_tail: String },
 
+    #[error("{0}")]
+    PilotStopped(crate::pilot::Stop),
+
     #[error("could not determine home directory")]
     NoHomeDir,
 

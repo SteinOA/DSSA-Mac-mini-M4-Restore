@@ -44,6 +44,6 @@ The binary is produced under `engine/target/x86_64-pc-windows-gnu/release/`. The
 
 ## Operator-assisted restore pilot
 
-The Windows CLI requires an explicit initial controller `--ecid`, `--target-soc-ecid` and a local `--ipsw`. Missing or zero target values or implicit firmware selection fail before device discovery. The selected device must match the M4 CPID/BDID. The SoC argument is a known identity, not a value to guess or borrow from another Mac. Safe automatic discovery of that identity is not implemented for customers yet. Use the documented 15.6.1/24G90 image for this evaluation; DSSA has not validated other versions.
+On Windows, restores go through `restorekit dssa restore --ipsw <file>`. Only the pinned macOS 15.6.1 (24G90) file is accepted, checked before any USB access. The target is found on the bus, the first SoC after PortDFU is pinned by the rules in `restorekit/src/identity.rs`, and PID1905 is authorized only at the stop before erasing. This is not hardware validation.
 
 Read the CLI's `restore --help` and the technical notes. Do not run a restore until the separate PID_1905 driver setup and cleanup plan has been reviewed and authorized for that PC. The generic upstream `setup-driver` route is disabled; there is no ready-to-run replacement installer in this package. This document intentionally supplies build and test steps rather than an unchecked end-user restore command.

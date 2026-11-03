@@ -60,6 +60,7 @@
 //! }
 //! ```
 
+pub mod bus_guard;
 pub mod device;
 pub mod dfu;
 pub mod dongle;
@@ -69,6 +70,7 @@ pub mod firmware;
 #[cfg(feature = "history")]
 pub mod history;
 pub mod identity;
+pub mod pilot;
 pub mod progress;
 pub mod restore;
 #[cfg(any(target_os = "linux", target_os = "windows"))]
