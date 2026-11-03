@@ -26,7 +26,7 @@ Den generelle kildekoden løser ikke dette for andre i dag:
 *   **Driver:** Den offentlige kildekoden har ingen driverpakke, installasjon eller opprydding. Pakken fra 24. oktober kan ikke gjenbrukes, fordi den private signeringsnøkkelen er slettet.
 *   **Kontroller:** Kontrollene av eneste enhet, samme port og rett fastvare er ikke på plass i programmet. Noe av dette lå i private skript med faste verdier for én PC og én Mac.
 *   **Bygging:** Ingen automatisk jobb bygger programmet.
-*   **Bevis:** Flere av designvalgene hviler på forhold ingen har målt på maskinvaren, som om M4 viser serienummeret i Recovery.
+*   **Bevis:** Flere av designvalgene hviler på forhold ingen har målt på maskinvaren. Loggene fra 24. oktober tyder på at M4 ikke oppgir serienummeret, se D4.
 
 Feil her kan koste mye. Programmet sletter SSD-en i Mac-en det er koblet til, og kan ikke se fra DFU-modus om SSD-en er tom. En feil kan også etterlate drivere og sertifikattillit på brukerens PC.
 
@@ -36,9 +36,9 @@ Pilotsettet går foran en veiviser fordi et grafisk grensesnitt ikke gir ny kunn
 
 Hvert mål skal kunne kontrolleres uten å hevde at maskinvaren er validert.
 
-*   **Trygg stopp:** Feil modell, mer enn én Apple-enhet, feil SoC-ECID, manglende eller ulikt serienummer, avbrutt forbindelse og tidsavbrudd stopper alle programmet før `recovery_enter_restore`. Hvert tilfelle har en automatisk test.
+*   **Trygg stopp:** Feil modell, mer enn én Apple-enhet, feil SoC-ECID, manglende bekreftelse, avbrutt forbindelse og tidsavbrudd stopper alle programmet før `recovery_enter_restore`. Hvert tilfelle har en automatisk test.
 *   **Rett fastvare:** Bare filen med festet SHA-256 for 24G90 godtas, og den kontrolleres før programmet åpner en USB-enhet. Hashen må først bekreftes mot en lokal fil.
-*   **Bekreftelse:** Sletting krever at testpersonen bekrefter målmaskin og sletting i programmet, etter at serienummeret stemmer. `--yes` kan ikke erstatte dette, og bare modusen `Erase` er tilgjengelig.
+*   **Bekreftelse:** Sletting krever at testpersonen bekrefter målmaskin og sletting i programmet. `--yes` kan ikke erstatte dette, og bare modusen `Erase` er tilgjengelig.
 *   **Rydding av PC:** Etter avbrudd i hvert installasjonstrinn finner oppryddingen og fjerner bare det pakken selv la til. Apples drivere og tjenesten på `127.0.0.1:27015` forblir uendret. Dette prøves med krasjtester på engangsmaskiner.
 *   **Ingen ny restore av seg selv:** Programmet starter aldri en mislykket restore på nytt. Sending av deler på nytt omtales åpent, se åpne spørsmål.
 *   **Sporbar pakke:** Hver utgave bygges fra ren kopi i GitHub Actions, med publisert SHA-256, kildekode, lisenser og komponentliste.
@@ -62,7 +62,7 @@ Hvert mål skal kunne kontrolleres uten å hevde at maskinvaren er validert.
 Beslutningene om skriving før kontroll, WinUSB-omfang, signering, omsending og SmartScreen står under «Beslutninger» i den tekniske planen.
 
 *   **Pilotansvarlig:** Hvem kjører piloten, og på hvilken Mac? Stein har ingen tilgjengelig Mac. Uten svar kan pakken bygges, men ikke prøves.
-*   **Serienummer på M4:** Viser M4 `SRNM` i Recovery på Windows? Loggene fra 24. oktober kan kanskje svare. Hvis ikke, må pilottrinn A eller B svare.
+*   **Serienummer på M4:** Finnes det en annen kilde enn `SRNM`? Pilottrinn B skal logge alle feltnavn i maskinvareinfoen. Full restore venter ikke på svaret, se D4.
 *   **Etter avbrudd:** Hvilken tilstand har Mac-en etter en stopp i Recovery, og hvordan kommer den tilbake til PortDFU? Dette kan bare måles på maskinvare.
 
 ## Technical Plan (Architecture)
@@ -99,14 +99,14 @@ dssa report            lager rapport uten identifikatorer
 preflight ─ driver install ─ DFU-trinn (manuelt)
                                  │
                      PortDFU F014, eneste Apple-enhet, port notert
-                     testeren skriver serienummer og bekrefter kabelen (D2)
+                     testeren bekrefter hvilken Mac kabelen går til (D2)
                                  │  sender Ace3-fastvare            ← første skriving
                      SoC i DFU: festes (samme port, ECID ulik kontrolleren)
                                  │  sender iBSS, LocalPolicy, iBEC; auto-boot false
                      Recovery ── STOPPUNKT
-                       sammenligner SRNM med serienummeret brukeren skrev inn
-                       ulik eller mangler: stopp
-                       lik: brukeren skriver SLETT
+                       kontrollerer modus, ECID og port på nytt
+                       avvik: stopp
+                       ellers: brukeren skriver SLETT (D4)
                                  │  recovery_enter_restore
                      PID 1905: ECID-kontroll, restore_device         ← sletting
                                  │
@@ -122,9 +122,8 @@ Dagens krav om to ECID-er på forhånd erstattes av en egen tilstand, `AwaitingF
 *   Etter at PortDFU-enheten forsvinner, godtas nøyaktig én DFU-enhet med CPID 8132 og BDID 2A, ECID ulik kontrollerens og samme portbane.
 *   Dukker det opp en annen Apple-enhet, stopper programmet. Da er det uklart hvilken Mac som er målet.
 *   Den festede ECID-en brukes videre til USB-tjenesten på `127.0.0.1:27016`, som bare godtar PID 1905 med den identiteten (`usb.c:926`).
-*   Testpersonen skriver inn serienummeret fra etiketten før Mac-en kobles til. Programmet sammenligner, så svaret ikke blir et «ja» trykket i farten.
 
-Dette er svakere enn to uavhengig kjente ECID-er, fordi portbane og rekkefølge ikke beviser at kontroller og SoC tilhører samme Mac. Serienummeret er det som skal veie opp for dette. Mangler `SRNM` på M4, kan full restore ikke gjennomføres med denne utgaven.
+Dette er svakere enn to uavhengig kjente ECID-er, fordi portbane og rekkefølge ikke beviser at kontroller og SoC tilhører samme Mac. Ingen automatisk kontroll veier opp for dette. Det som står igjen er at Mac-en må settes i DFU for hånd, at den må være alene på kabelen, og testerens bekreftelse. Se D4.
 
 ### Stoppunkt
 
@@ -181,8 +180,10 @@ Bare siste rad kan gi maskinvarebevis.
 ### Beslutninger
 
 *   **D1 Signering av katalogfil: avgjort 03.11.2026, sertifikat per kjøring.** Driverhjelperen lager nøkkel og sertifikat på testerens PC, lager og signerer katalogfilen, og sletter nøkkelen før driveren installeres. Sertifikatet legges midlertidig i `LocalMachine\Root` og `TrustedPublisher`. Avtrykket noteres i oppryddingsregisteret før det legges til, og et krasj skal aldri etterlate nøkkel eller tillit uten at neste start finner det. Windows-verktøyet `makecat`/`Inf2Cat` følger ikke med Windows, så katalogfilen må lages med systemets API-er. Dette er ikke prøvd med Secure Boot og HVCI.
-*   **D2 Skriving før kontroll: avgjort av Claude 03.11.2026 etter delegasjon fra Stein, manuell bekreftelse før første sending.** Programmet stopper ved mer enn én Apple-enhet. Testeren skriver serienummeret fra etiketten og bekrefter hvilken Mac kabelen går til, før Ace3 sendes. Serienummeret sammenlignes i Recovery. Grunn: det koster ett trinn og dekker det tilfellet den automatiske vakten ikke ser, nemlig én feil Mac alene på kabelen. To kjøringer er forkastet fordi ID-en fra første kjøring kommer fra samme kabel og dermed ikke er uavhengig. Gjenværende risiko: en tester som bekrefter uten å sjekke kabelen, og at `auto-boot` ikke lar seg sette tilbake.
+*   **D2 Skriving før kontroll: avgjort av Claude 03.11.2026 etter delegasjon fra Stein, manuell bekreftelse før første sending.** Programmet stopper ved mer enn én Apple-enhet. Testeren bekrefter hvilken Mac kabelen går til, før Ace3 sendes. Grunn: det koster ett trinn og dekker det tilfellet den automatiske vakten ikke ser, nemlig én feil Mac alene på kabelen. To kjøringer er forkastet fordi ID-en fra første kjøring kommer fra samme kabel og dermed ikke er uavhengig. Gjenværende risiko: en tester som bekrefter uten å sjekke kabelen, og at `auto-boot` ikke lar seg sette tilbake.
 *   **D3 WinUSB-omfang: avgjort av Claude 03.11.2026 etter delegasjon fra Stein, INF på modellnivå pluss kontroll i programmet.** Windows-maskinvare-ID-en har ikke serienummer, så INF-en kan ikke treffe én bestemt Mac. Avgrensningen består av fire deler: pakken finnes bare under kjøringen, ingen annen Apple-enhet tillates, USB-tjenesten åpner bare den festede ECID-en, og grensesnittet må ha klasse FF/FE/02 og bulk-endepunkter. **Dette oppfyller ikke «kun målmaskinen» bokstavelig på Windows-nivå:** en annen Mac i PID 1905 ville fått WinUSB i det tidsrommet, men programmet ville ikke åpnet den. Binding til eksakt enhet er forkastet fordi Microsofts dokumenterte fremgangsmåte krever frakobling midt i en restore.
+
+*   **D4 Serienummerkontroll: fjernet 03.11.2026 etter Steins begrunnelse, full restore låses ikke.** Loggene fra 24. oktober (én kjøring på én Mac, personlåst programversjon) viser ingen `SRNM` i Recovery og ingen serienummerlinje i restore-modus, så kontrollen ville trolig stoppet hver kjøring. Stein: pakken er for en Mac som ikke starter og uten data å ta vare på, og det finnes ikke noe annet alternativ. **Dette svekker målverifikasjonen sammenlignet med det opprinnelige kravet:** en feil Mac alene på kabelen, satt i DFU for hånd, blir slettet hvis testeren bekrefter uten å oppdage det. Programmet kan ikke se om SSD-en er tom. Bruksanvisningen må si dette rett ut. Skrivingen av serienummer er også fjernet, fordi en verdi uten noe å sammenligne med bare gir en falsk kontroll.
 
 ### Andre beslutninger tatt av Claude 03.11.2026
 
@@ -237,6 +238,12 @@ Stein ba om dette, og alle kan overprøves.
 *   **Ulemper**: Endrer drivere for tidlige USB-moduser, eller etterlater varig tillit.
 *   **Grunn til at den ikke velges**: Bryter faste krav.
 
+### Alternativ H: Låse full restore til en kilde til serienummeret er funnet
+
+*   **Fordeler**: Beholder kravet om at målverifikasjonen ikke svekkes.
+*   **Ulemper**: Pakken kan ikke gjøre jobben den er laget for, kanskje aldri, og den krever en Mac til måling først.
+*   **Grunn til at den ikke velges**: Stein: Mac-en starter ikke, har ingen data å ta vare på, og dette er eneste vei. Se D4.
+
 ### Alternativ G: Bare dokumentasjon, eller leverandøren kjører restoren
 
 *   **Fordeler**: Minst risiko og ingen binærfil.
@@ -286,7 +293,7 @@ Alt arbeid skjer på grenen `feature/pilotsett` i `SteinOA/DSSA-Mac-mini-M4-Rest
 #### 4. `engine/crates/restorekit/src/identity.rs` (Create)
 
 *   **Type / Scope**: Rust-modul uten USB-kall.
-*   **Proposed Changes**: Tilstandene `AwaitingController`, `AwaitingFirstSoc`, `SocPinned`, `Stopped(Reason)`. Rene funksjoner for hvilken enhet som godtas, og sammenligning av serienummer som avviser tom verdi. Tester for feil modell, andre enheter, lik ECID og tom `SRNM`.
+*   **Proposed Changes**: Tilstandene `AwaitingController`, `AwaitingFirstSoc`, `SocPinned`, `Stopped(Reason)`. Rene funksjoner for hvilken enhet som godtas. Tester for feil modell, andre enheter og lik ECID.
 
 #### 5. `engine/crates/restorekit/src/bus_guard.rs` (Create)
 
@@ -306,12 +313,12 @@ Alt arbeid skjer på grenen `feature/pilotsett` i `SteinOA/DSSA-Mac-mini-M4-Rest
 #### 8. `engine/crates/restorekit-sys/patches/idevicerestore/0009-dssa-first-soc-and-gate.patch` (Create)
 
 *   **Type / Scope**: C-endring.
-*   **Proposed Changes**: Tilbakekalling før `recovery_enter_restore`, kalt uten lås, der alt annet enn fortsett betyr avbryt. Festing av første SoC i `irecv_event_cb`, kontroll før Ace3-sending, kontroll av modus og ECID etter pausen, henting av `SRNM` via en ny funksjon, og forsøk på å sette `auto-boot` tilbake ved avbrudd. Eksisterende vern ved `idevicerestore.c:373` endres bare slik at tilstanden er uttrykkelig.
+*   **Proposed Changes**: Tilbakekalling før `recovery_enter_restore`, kalt uten lås, der alt annet enn fortsett betyr avbryt. Festing av første SoC i `irecv_event_cb`, kontroll før Ace3-sending, kontroll av modus og ECID etter pausen, logging av alle feltnavn i maskinvareinfoen (uten verdier), og forsøk på å sette `auto-boot` tilbake ved avbrudd. Eksisterende vern ved `idevicerestore.c:373` endres bare slik at tilstanden er uttrykkelig.
 
 #### 9. `engine/crates/restorekit-sys/src/lib.rs` og `build.rs` (Modify)
 
 *   **Type / Scope**: Kobling mellom Rust og C.
-*   **Proposed Changes**: Deklarerer tilbakekallingen og serienummerfunksjonen. Oppsett av den festede ID-en i USB-tjenesten skjer etter festingen og synkronisert, ikke ved start som i dag (`restore.rs:317`).
+*   **Proposed Changes**: Deklarerer tilbakekallingen. Oppsett av den festede ID-en i USB-tjenesten skjer etter festingen og synkronisert, ikke ved start som i dag (`restore.rs:317`).
 
 #### 10. `engine/crates/restorekit-sys/vendor/usbmuxd/src/usb.c` (Modify)
 
@@ -346,7 +353,7 @@ Alt arbeid skjer på grenen `feature/pilotsett` i `SteinOA/DSSA-Mac-mini-M4-Rest
 #### 16. `engine/crates/restorekit/src/report.rs` (Create)
 
 *   **Type / Scope**: Rapport.
-*   **Proposed Changes**: Liste over tillatte felt: programhash, Windows- og Apple-driverversjon, modell, stadier, feilkoder, antall omsendinger, oppryddingsresultat. Test med syntetiske ID-er som må mangle i resultatet.
+*   **Proposed Changes**: Liste over tillatte felt: programhash, Windows- og Apple-driverversjon, modell, stadier, feilkoder, antall omsendinger, feltnavn i maskinvareinfoen, oppryddingsresultat. Test med syntetiske ID-er som må mangle i resultatet.
 
 #### 17. `engine/crates/restorekit/src/error.rs` (Modify)
 
@@ -376,7 +383,7 @@ Alt arbeid skjer på grenen `feature/pilotsett` i `SteinOA/DSSA-Mac-mini-M4-Rest
 #### 22. `docs/PILOT-BRUKSANVISNING.md` og `docs/PILOT-RAPPORT-MAL.md` (Create)
 
 *   **Type / Scope**: Norsk bruksanvisning.
-*   **Proposed Changes**: Før Mac-en åpnes, forutsetninger, DFU-trinn, tabell over hver stopp med status for Mac, data og PC, opprydding, og hva som skal rapporteres. Sier tydelig hva serienummerkontrollen ikke beviser.
+*   **Proposed Changes**: Før Mac-en åpnes, forutsetninger, DFU-trinn, tabell over hver stopp med status for Mac, data og PC, opprydding, og hva som skal rapporteres. Sier tydelig at programmet ikke kan bevise hvilken Mac det er eller at SSD-en er tom, og at testeren selv må sikre at det er riktig Mac som er koblet til.
 
 #### 23. `docs/PILOT-PROTOKOLL.md` (Create)
 
