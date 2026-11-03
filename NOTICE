@@ -18,5 +18,5 @@ its corresponding source and the applicable license/relinking obligations.
 LICENSE contains the GPL version 3 text for that combined work; it does
 not relicense upstream files or remove their original copyright notices.
 
-This private evaluation package distributes source and tests, not a
+This public evaluation package distributes source and tests, not a
 compiled executable, firmware, driver CAT, signing certificate or key.

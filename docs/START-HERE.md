@@ -4,7 +4,7 @@
 
 This is an engineering handover for Expand Mac mini. The intended end user is an ordinary Windows PC owner who has fitted a compatible replacement storage module to a Mac mini M4 and needs to restore macOS without the USB-driver failures encountered in this case.
 
-**Supplier source package:** this private repository.
+**Supplier source package:** this public repository.
 **Original case archive:** retained separately by the owner; includes the original device-restricted executable and operational history.
 **Beginner-facing application:** a requested next deliverable, not an existing validated installer.
 
@@ -63,6 +63,6 @@ Before promising plug-and-play behavior:
 
 Compatibility with other suitable replacement modules is plausible but unproven; test each added combination. This does not imply that generic PC M.2 SSDs fit the proprietary Mac module connector.
 
-## Private access and feedback
+## Public access and feedback
 
-A private GitHub URL is not a secret-link share: the supplier's named GitHub account must be granted access separately. No access or publication has been granted by adding this guide. Ask the owner for access and return findings against the exact revision reviewed.
+Source and documentation can be read without a repository invitation. Return non-sensitive findings against the exact revision reviewed. Keep device identities, credentials, raw logs and sensitive security reports out of public issues; follow SECURITY.md for private reporting. The original device-specific archive remains private.

@@ -16,7 +16,7 @@ Before opening the Mac, the supplier instructs the owner to know the exact Apple
 
 Complete these checks before shutting down and dismantling the Mac. This documentation update does not change any account, encryption, or security setting.
 
-Private engineering evaluation, maintained by **Stein Aune / DSSA**.
+Public engineering evaluation, maintained by **Stein Aune / DSSA**.
 
 **Supplier review: [Start here](docs/START-HERE.md).** This guide gives the reading order, build path, remaining hardware-pilot prerequisites and the steps needed for a beginner-facing Windows application. The intended customer is an ordinary Windows PC owner; this source handover is not yet that finished application.
 
@@ -26,7 +26,7 @@ The successful restore took **10 minutes 55 seconds**, excluding preparation and
 
 ## What is being shared
 
-This is a clean source package for review by the SSD supplier. It builds on [RestoreKit](https://github.com/fcjr/restorekit) and the libimobiledevice stack. DSSA's work addresses the Windows USB-mode transitions, strict restore identity handling and native private-mux connection used in this particular case. Existing upstream work and licenses are retained.
+This is a public source package for technical evaluation, including review by the SSD supplier. It builds on [RestoreKit](https://github.com/fcjr/restorekit) and the libimobiledevice stack. DSSA's work addresses the Windows USB-mode transitions, strict restore identity handling and native private-mux connection used in this particular case. Existing upstream work and licenses are retained.
 
 - `engine/`: flattened source, including the required native libraries.
 - `docs/TECHNICAL-NOTES.md`: the fixes and their limits.
@@ -43,7 +43,7 @@ Target: **Mac mini M4, Mac16,10**, with the firmware version above. M4 Pro, Mac 
 
 This is an engineering pilot, not a consumer installer. It does not include a ready-to-install driver package, a signing certificate, a private key, a firmware image or the original personalized executable. Windows driver deployment, cleanup after interruptions and first-use behavior on other PCs still need product testing. Read the technical notes before running any restore command: restore erases the target Mac.
 
-The repository remains private. No supplier access has been granted yet. Its GitHub owner will arrange access for the supplier's named GitHub account. There is no automatic release or publication workflow.
+The source and documentation are publicly available. The original device-specific archive remains private. Public availability does not make this a validated consumer release. There is no automatic release or publication workflow.
 
 ## Credits and licensing
 

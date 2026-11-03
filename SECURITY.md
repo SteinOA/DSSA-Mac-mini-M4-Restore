@@ -8,9 +8,9 @@ One physical restore was verified on a Mac mini M4 (Mac16,10) with an Expand Mac
 
 ## Reporting a vulnerability
 
-Contact Stein Aune / DSSA privately through the existing email or contact channel used to arrange your repository access. Request a private reporting channel before sending exploit details if you do not already have one. A dedicated public security mailbox has not been designated.
+Contact Stein Aune / DSSA privately through an existing private contact channel you already have. Request a private reporting channel before sending exploit details if you do not already have one. A dedicated public security mailbox has not been designated.
 
-Do not post sensitive reports in public issues, pull requests, or third-party forums. GitHub's private vulnerability reporting feature must not be assumed to be enabled. Repository access is limited, but repository issues are visible to other collaborators and are not a confidential reporting channel.
+Do not post sensitive reports in public issues, pull requests, or third-party forums. GitHub's private vulnerability reporting feature must not be assumed to be enabled. This repository and its issues are public and are not a confidential reporting channel.
 
 Include the affected commit or file, Windows version, relevant device and driver versions, expected and actual behavior, impact, and minimal reproduction steps. Redact passwords, tokens, signing material, serial numbers, ECIDs, personal paths, and personal data. Do not upload firmware images or memory dumps unless requested through an agreed secure channel.
 
