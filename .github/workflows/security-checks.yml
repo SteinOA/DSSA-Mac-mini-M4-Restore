@@ -70,7 +70,7 @@ jobs:
       - name: Audit every tracked Rust lockfile without executing project code
         shell: python
         run: |
-          import os, pathlib, subprocess, sys
+          import json, os, pathlib, subprocess, sys
           root = pathlib.Path.cwd()
           out = pathlib.Path(os.environ["RUNNER_TEMP"]) / "rust-audit-results"
           out.mkdir()
@@ -85,6 +85,17 @@ jobs:
               (out / f"{i}.json").write_text(result.stdout)
               (out / f"{i}.stderr.txt").write_text(result.stderr)
               summary.append(f"- {lock}: exit {result.returncode}")
+              try:
+                  report = json.loads(result.stdout)
+                  for finding in report.get("vulnerabilities", {}).get("list", []):
+                      advisory = finding["advisory"]
+                      summary.append(f"  - Vulnerability: {advisory['id']} ({finding['package']['name']})")
+                  for kind, findings in report.get("warnings", {}).items():
+                      for finding in findings:
+                          summary.append(f"  - Warning ({kind}): {finding['advisory']['id']} ({finding['package']['name']})")
+              except (ValueError, KeyError, TypeError):
+                  summary.append("  - Audit JSON could not be interpreted; review required.")
+                  failed = True
               failed |= result.returncode != 0
           text = "## RustSec lockfile audit\n\n" + "\n".join(summary) + "\n\nExit 0 means no known vulnerability detected by this audit; other exits require report review. Vendored C libraries are outside this scan.\n"
           (out / "summary.md").write_text(text)

@@ -17,6 +17,8 @@ The oracle checks 60,000 deterministic cases against two synthetic target identi
 
 ## Windows executable
 
+Security review on 26 October found that the locked optional OpenSSL source is 3.6.3, which predates later upstream security fixes. For this evaluation, the explicit `OPENSSL_NO_VENDOR=1` path below must use a verified, updated installation (the reviewed Windows environment uses OpenSSL 3.6.5). Omitting this setting can silently select the older bundled source. See [the native dependency finding](SECURITY-TRIAGE-2026-10-26.md); a clean RustSec audit does not cover it.
+
 The native stack requires **MSYS2 UCRT64**, the **Rust Windows GNU host toolchain** and a C/autotools/CMake build environment. A Rust MSVC host with only a GNU target installed is insufficient for this build's native tooling. Required packages include UCRT64 GCC, CMake, Ninja, pkg-config, libusb and OpenSSL, plus autoconf, automake, libtool, make, patch and Perl. Consult `engine/crates/restorekit-sys/build.rs` for the actual dependency configuration. Rust dependencies are locked in `engine/Cargo.lock`; the native source is flattened in `engine/crates/restorekit-sys/vendor`.
 
 In an MSYS2 UCRT64 shell, after installing the toolchain and dependencies:
