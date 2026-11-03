@@ -37,7 +37,7 @@ Pilotsettet går foran en veiviser fordi et grafisk grensesnitt ikke gir ny kunn
 Hvert mål skal kunne kontrolleres uten å hevde at maskinvaren er validert.
 
 *   **Trygg stopp:** Feil modell, mer enn én Apple-enhet, feil SoC-ECID, manglende bekreftelse, avbrutt forbindelse og tidsavbrudd stopper alle programmet før `recovery_enter_restore`. Hvert tilfelle har en automatisk test.
-*   **Rett fastvare:** Bare filen med festet SHA-256 for 24G90 godtas, og den kontrolleres før programmet åpner en USB-enhet. Hashen må først bekreftes mot en lokal fil.
+*   **Rett fastvare:** Bare filen med festet SHA-256 for 24G90 godtas, og den kontrolleres før programmet åpner en USB-enhet. Størrelse og hash er bekreftet 03.11.2026 mot filen som ble brukt lokalt.
 *   **Bekreftelse:** Sletting krever at testpersonen bekrefter målmaskin og sletting i programmet. `--yes` kan ikke erstatte dette, og bare modusen `Erase` er tilgjengelig.
 *   **Rydding av PC:** Etter avbrudd i hvert installasjonstrinn finner oppryddingen og fjerner bare det pakken selv la til. Apples drivere og tjenesten på `127.0.0.1:27015` forblir uendret. Dette prøves med krasjtester på engangsmaskiner.
 *   **Ingen ny restore av seg selv:** Programmet starter aldri en mislykket restore på nytt. Sending av deler på nytt omtales åpent, se åpne spørsmål.
@@ -309,7 +309,7 @@ Alt arbeid skjer på grenen `feature/pilotsett` i `SteinOA/DSSA-Mac-mini-M4-Rest
 #### 6. `engine/crates/restorekit/src/firmware/pin.rs` (Create)
 
 *   **Type / Scope**: Fastvarekontroll.
-*   **Proposed Changes**: Kontrollerer størrelse og SHA-256 for 24G90 før USB åpnes. Hashen er en konstant og må bekreftes mot en lokal fil før utgivelse.
+*   **Proposed Changes**: Kontrollerer størrelse og SHA-256 for 24G90 før USB åpnes. Hashen er en konstant, bekreftet 03.11.2026 mot en lokal fil.
 
 #### 7. `engine/crates/restorekit/src/restore.rs` (Modify)
 
