@@ -137,3 +137,5 @@ if ((Get-OurCerts My).Count -or (Get-Ours).Count) { throw 'Install went ahead th
 
 Assert-NothingLeft $before
 Write-Host 'Lifecycle passed. This machine had no Mac, so the driver has not been bound to a device.'
+# The last helper call was meant to fail, and its exit code would become ours.
+exit 0
