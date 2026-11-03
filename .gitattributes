@@ -1,0 +1,2 @@
+# Hashed byte for byte by the driver helper.
+engine/crates/dssa-driver-helper/package/*.inf -text

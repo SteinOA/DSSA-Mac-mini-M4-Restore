@@ -312,6 +312,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "dssa-driver-helper"
+version = "0.5.13"
+dependencies = [
+ "sha2",
+]
+
+[[package]]
 name = "encode_unicode"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"

@@ -58,14 +58,14 @@ jobs:
           export CXX=g++
           export CMAKE_GENERATOR=Ninja
           export RESTOREKIT_ZIP_BUILD_DIR="$(cygpath -m "$RUNNER_TEMP")/zip"
-          cargo build --release --locked -p restorekit-cli --target x86_64-pc-windows-gnu
-          cargo test --release --locked -p restorekit -p restorekit-cli --target x86_64-pc-windows-gnu
+          cargo build --release --locked -p restorekit-cli -p dssa-driver-helper --target x86_64-pc-windows-gnu
+          cargo test --release --locked -p restorekit -p restorekit-cli -p dssa-driver-helper --target x86_64-pc-windows-gnu
           {
             echo '## Windows build'
             echo
             echo "Rust $RUST_VERSION, no hardware involved. This build is not published."
             echo
             echo '```'
-            sha256sum target/x86_64-pc-windows-gnu/release/restorekit*.exe
+            sha256sum target/x86_64-pc-windows-gnu/release/restorekit*.exe target/x86_64-pc-windows-gnu/release/dssa-driver-helper.exe
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"

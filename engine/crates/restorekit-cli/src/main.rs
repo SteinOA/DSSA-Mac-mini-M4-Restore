@@ -154,6 +154,22 @@ enum DssaAction {
         #[arg(long)]
         stop_at_recovery: bool,
     },
+    /// Add or check the temporary driver the restore needs.
+    Driver {
+        #[command(subcommand)]
+        action: DssaDriverAction,
+    },
+    /// Remove this program's driver and certificate. Safe to run at any time.
+    Cleanup,
+}
+
+#[cfg(target_os = "windows")]
+#[derive(Subcommand)]
+enum DssaDriverAction {
+    /// Add the driver and a temporary certificate, after Windows' approval.
+    Install,
+    /// Show what is on this PC now. Changes nothing.
+    Verify,
 }
 
 #[derive(Subcommand)]
@@ -377,6 +393,9 @@ fn main() {
             DssaAction::Restore { ipsw, stop_at_recovery } => {
                 commands::dssa::restore(&ipsw, cli.cache_dir.as_deref(), cli.verbose, stop_at_recovery)
             }
+            DssaAction::Driver { action: DssaDriverAction::Install } => commands::dssa::driver_install(),
+            DssaAction::Driver { action: DssaDriverAction::Verify } => commands::dssa::driver_verify(),
+            DssaAction::Cleanup => commands::dssa::cleanup(),
         },
         #[cfg(target_os = "windows")]
         Command::CheckUsb => restorekit::restore::probe_private_mux(&mut |_| {}).map(|()| {

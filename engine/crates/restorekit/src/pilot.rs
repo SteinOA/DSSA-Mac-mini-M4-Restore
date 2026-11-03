@@ -18,6 +18,8 @@ pub enum Stop {
     StoppedAtRecovery,
     EraseNotConfirmed,
     UsbPolicyRefused,
+    DriverNotReady,
+    DriverStepFailed,
 }
 
 impl fmt::Display for Stop {
@@ -53,6 +55,12 @@ impl fmt::Display for Stop {
             Stop::StoppedAtRecovery => "Stoppet i Recovery slik du ba om. Ingenting er slettet.",
             Stop::EraseNotConfirmed => "Du bekreftet ikke slettingen. Ingenting er slettet.",
             Stop::UsbPolicyRefused => "USB-tjenesten godtok ikke målet. Ingenting er slettet.",
+            Stop::DriverNotReady => {
+                "Driveren er ikke klar. Kjør `restorekit dssa driver install` først. Ingenting er sendt til Mac-en."
+            }
+            Stop::DriverStepFailed => {
+                "Drivertrinnet ble ikke fullført. Mac-en er ikke rørt. Kjør `restorekit dssa cleanup`."
+            }
         })
     }
 }

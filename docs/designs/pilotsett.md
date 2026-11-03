@@ -82,7 +82,7 @@ Planen bygger videre på det eksisterende Rust- og C-programmet. Kommandoer, til
 | Oppryddingsregister (nytt) | Noterer hva som skal til å endres, før det endres | Mappe bare administrator kan skrive i |
 | Rapport (ny) | Lager delbar rapport uten identifikatorer | Vanlig bruker |
 
-Driverhjelperen tar bare en fast handling og en kjøre-ID. Den tar aldri filstier eller INF-innhold fra det vanlige programmet. INF-filen ligger fast i hjelperen.
+Driverhjelperen tar bare én fast handling (`install`, `verify` eller `remove`). Den tar aldri filstier eller INF-innhold fra det vanlige programmet. INF-filen ligger fast i hjelperen.
 
 ### Kommandoer
 
@@ -350,7 +350,7 @@ Alt arbeid skjer på grenen `feature/pilotsett` i `SteinOA/DSSA-Mac-mini-M4-Rest
 #### 14. `engine/crates/dssa-driver-helper/` (Create)
 
 *   **Type / Scope**: Ny Rust-pakke, Windows-program for administrator.
-*   **Proposed Changes**: Handlingene `install`, `verify`, `remove`. Fast INF-innhold i programmet. Lager nøkkel, sertifikat og katalog med Windows-API-er, sletter nøkkelen før installasjon, legger til pakken med `pnputil` og kontrollerer resultatet. Rører aldri Apples pakker.
+*   **Proposed Changes**: Handlingene `install`, `verify`, `remove`. Fast INF-innhold i programmet. Lager nøkkel, sertifikat og katalog med de samme PowerShell-kommandoene som laget pakken 24. oktober (`New-SelfSignedCertificate`, `New-FileCatalog`, `Set-AuthenticodeSignature`), sletter nøkkelen før tillit legges til, legger til pakken med `pnputil` og kontrollerer resultatet. Rører aldri Apples pakker. Oppryddingen nekter mens en restore kjører.
 
 #### 15. `engine/crates/dssa-driver-helper/src/journal.rs` (Create)
 
