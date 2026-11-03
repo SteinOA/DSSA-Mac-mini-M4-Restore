@@ -43,6 +43,8 @@ Hvert mål skal kunne kontrolleres uten å hevde at maskinvaren er validert.
 *   **Ingen ny restore av seg selv:** Programmet starter aldri en mislykket restore på nytt. Sending av deler på nytt omtales åpent, se åpne spørsmål.
 *   **Sporbar pakke:** Hver utgave bygges fra ren kopi i GitHub Actions, med publisert SHA-256, kildekode, lisenser og komponentliste.
 *   **Personvern:** Rapporten som kan deles, inneholder ikke ECID, serienummer eller lokale stier. Dette kontrolleres med en automatisk skanning.
+*   **Veiledning underveis:** Programmet sier hele tiden på norsk hva brukeren skal gjøre, ut fra hvilken USB-modus Mac-en er i og hvor langt prosessen er kommet. Beskjedene er faste, ligger i programmet og virker uten AI.
+*   **Hjelp fra AI:** `dssa report --ai` lager en renset tekst med en kort forklaring av situasjonen, som brukeren selv kan lime inn i en AI-tjeneste. Programmet sender ingenting selv.
 *   **Bruksanvisning:** Norsk veiledning dekker forberedelser før Mac-en åpnes, DFU-trinn, hver stopp med status for Mac og PC, opprydding og hva som skal rapporteres.
 *   **Pilot i tre trinn:** Pakken støtter (A) bare observasjon, (B) stopp i Recovery og (C) full restore, slik at en tester kan stoppe tidlig.
 
@@ -56,6 +58,7 @@ Hvert mål skal kunne kontrolleres uten å hevde at maskinvaren er validert.
 *   Omgåelse av Aktiveringslås, Secure Boot, SmartScreen eller signaturkontroll.
 *   Medfølgende IPSW eller Apple-drivere.
 *   Noen installasjon, sertifikatendring eller restore på Steins maskiner uten særskilt klarsignal.
+*   AI bygget inn i programmet, eller AI som starter, fortsetter eller gjentar en restore, endrer drivere eller bekrefter `SLETT`. Innebygd AI kan vurderes etter piloten, se D5.
 
 ## Open Questions
 
@@ -91,6 +94,7 @@ dssa restore --stop-at-recovery   pilottrinn B: stopper i Recovery uten å slett
 dssa restore           pilottrinn C: full restore etter bekreftelse
 dssa cleanup           fjerner pakkens egne endringer; kan kjøres når som helst
 dssa report            lager rapport uten identifikatorer
+dssa report --ai       samme rapport, med forklaring, klar til å limes inn i en AI-tjeneste
 ```
 
 ### Flyt
@@ -184,6 +188,8 @@ Bare siste rad kan gi maskinvarebevis.
 *   **D3 WinUSB-omfang: avgjort av Claude 03.11.2026 etter delegasjon fra Stein, INF på modellnivå pluss kontroll i programmet.** Windows-maskinvare-ID-en har ikke serienummer, så INF-en kan ikke treffe én bestemt Mac. Avgrensningen består av fire deler: pakken finnes bare under kjøringen, ingen annen Apple-enhet tillates, USB-tjenesten åpner bare den festede ECID-en, og grensesnittet må ha klasse FF/FE/02 og bulk-endepunkter. **Dette oppfyller ikke «kun målmaskinen» bokstavelig på Windows-nivå:** en annen Mac i PID 1905 ville fått WinUSB i det tidsrommet, men programmet ville ikke åpnet den. Binding til eksakt enhet er forkastet fordi Microsofts dokumenterte fremgangsmåte krever frakobling midt i en restore.
 
 *   **D4 Serienummerkontroll: fjernet 03.11.2026 etter Steins begrunnelse, full restore låses ikke.** Loggene fra 24. oktober (én kjøring på én Mac, personlåst programversjon) viser ingen `SRNM` i Recovery og ingen serienummerlinje i restore-modus, så kontrollen ville trolig stoppet hver kjøring. Stein: pakken er for en Mac som ikke starter og uten data å ta vare på, og det finnes ikke noe annet alternativ. **Dette svekker målverifikasjonen sammenlignet med det opprinnelige kravet:** en feil Mac alene på kabelen, satt i DFU for hånd, blir slettet hvis testeren bekrefter uten å oppdage det. Programmet kan ikke se om SSD-en er tom. Bruksanvisningen må si dette rett ut. Skrivingen av serienummer er også fjernet, fordi en verdi uten noe å sammenligne med bare gir en falsk kontroll.
+
+*   **D5 AI som hjelpemiddel: avgjort av Stein 03.11.2026, renset rapport brukeren limer inn selv.** AI kan forklare feil og svare på spørsmål, men styrer ingenting. Grunn: et overbevisende, men feil råd midt i en restore kan koste mye, og ECID og serienummer skal ikke sendes til en AI-tjeneste. Løsningen krever verken nøkkel, konto eller kostnad i programmet. Teksten sier at svar fra AI ikke går foran programmets beskjeder eller bruksanvisningen.
 
 ### Andre beslutninger tatt av Claude 03.11.2026
 
@@ -353,7 +359,7 @@ Alt arbeid skjer på grenen `feature/pilotsett` i `SteinOA/DSSA-Mac-mini-M4-Rest
 #### 16. `engine/crates/restorekit/src/report.rs` (Create)
 
 *   **Type / Scope**: Rapport.
-*   **Proposed Changes**: Liste over tillatte felt: programhash, Windows- og Apple-driverversjon, modell, stadier, feilkoder, antall omsendinger, feltnavn i maskinvareinfoen, oppryddingsresultat. Test med syntetiske ID-er som må mangle i resultatet.
+*   **Proposed Changes**: Liste over tillatte felt: programhash, Windows- og Apple-driverversjon, modell, stadier, feilkoder, antall omsendinger, feltnavn i maskinvareinfoen, oppryddingsresultat. `--ai` legger til en fast forklaring av situasjonen og bruker samme liste over tillatte felt. Test med syntetiske ID-er som må mangle i begge variantene.
 
 #### 17. `engine/crates/restorekit/src/error.rs` (Modify)
 
