@@ -1,4 +1,6 @@
-# Verified case
+# Verified case — Stein Aune's Mac mini M4 restore
+
+Stein Aune / DSSA completed the following restore from a Windows PC without using a second Mac. This page identifies the recorded result and the evidence retained in this repository.
 
 | Item | Confirmed value |
 | --- | --- |
@@ -22,4 +24,29 @@ The module uses the Mac mini's proprietary removable-module format. The invoice 
 
 The 10:55 figure measures the final native restore process only. It excludes troubleshooting, firmware download, preparation, cleanup and macOS user setup. No storage performance, long-term reliability or other-capacity claim is made.
 
-The successful executable's SHA-256 is recorded in `evidence/verified-case.json` for traceability. That personalized executable and the private historical archive are not part of this clean evaluation repository. The generalized source is a subsequent engineering revision and requires its own hardware validation.
+## Evidence included in this repository
+
+| Evidence | What it establishes |
+| --- | --- |
+| [Compact case record](../evidence/verified-case.json) | Recorded machine/module, firmware, successful executable hash, restore outcome, boot confirmation and cleanup summary. |
+| [Completed restore checkpoints](../evidence/physical-restore-checkpoints.json) | All 133 completed checkpoint records from the original result, in source order, with names, IDs and result codes; native start/end times, exit code and final status. |
+| [Firmware reference](../evidence/firmware-reference.json) | Historical firmware filename, size, SHA-256 and Apple download URL. Historical signing status is not confirmation of current availability. |
+| [Generalized-source validation](VALIDATION.md) | Separate build and software-test evidence for the later source revision; not a repeat physical restore. |
+
+The checkpoint extract preserves the selected source values. In-progress events, device identities and certificate/device cleanup identifiers were omitted. The extract records its source repository, commit, file path and Git blob SHA.
+
+**Program evidence:** the recorded native process returned exit code 0 and reported `Restore Finished`; all 133 completed checkpoints had result 0.
+
+**Boot evidence:** the original record says Stein supplied photos of macOS keyboard/mouse Setup Assistant and confirmed language/user setup and audio. The photos themselves are not attached here. This is identified as the owner's confirmation, not a new independent observation.
+
+These records document the original successful case. A repository link or checksum alone is not an independent hardware certification.
+
+## Original archive and provenance
+
+The [original archive](https://github.com/SteinOA/DSSA-restorekit-macmini-m4) retains the device-specific executable and detailed operational history. It serves as the source archive for this case; it is not the generalized implementation to build for a different Mac.
+
+The evidence was extracted from the original [attempt 9 result at commit `01cfadcc`](https://github.com/SteinOA/DSSA-restorekit-macmini-m4/blob/01cfadcc32183a6acd63f4a220a91cf89d0b6ed5/results/attempt9-restore-result.json). The source Git blob is `28474e2089fab294d0aacaf3c8a15dcfa1b99446`. These fixed references keep the provenance identifiable if the archive's main branch changes. Access to the original links depends on that repository's visibility and permissions.
+
+The successful executable SHA-256 is `B59206BC8E7046FF696A87DF029BD919BCD6659E06E82D11DD940F67126D2F93`. The personalized executable is not distributed in this generalized repository. The later source revision requires its own hardware validation.
+
+For the engineering workflow, read [PROCEDURE.md](PROCEDURE.md).
