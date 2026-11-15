@@ -1,0 +1,28 @@
+name: Lockfile refresh (temporary)
+on:
+  push:
+    branches: [feature/pilotsett]
+    paths: ['.github/workflows/lockfile-refresh.yml']
+permissions:
+  contents: read
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Update only the affected crates
+        working-directory: engine
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal --no-self-update
+          export RUSTUP_TOOLCHAIN=1.99.1
+          cargo update -p quinn-udp
+          cargo tree -p restorekit --features history > /dev/null
+          git diff --stat Cargo.lock
+          git diff Cargo.lock | grep -E '^[-+](name|version)' || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cargo-lock
+          path: engine/Cargo.lock
