@@ -1,6 +1,21 @@
 # DSSA — Mac mini M4 restore from Windows
 
-**Restore a Mac from a Windows PC:** A complete macOS restore was verified on a Mac mini M4 (2024, Mac16,10) with an empty 2 TB replacement SSD, using a Windows x64 PC without a second Mac. It booted into macOS Setup Assistant. This verifies one hardware case with the original personalized build; the generalized source in this repository still needs its own physical validation. Other Mac models are not validated by DSSA.
+**A Mac mini M4 restored from Windows, without a second Mac.** On 24 October 2026, **Stein Aune / DSSA** completed a macOS restore on a Mac mini M4 (2024, Mac16,10) with an empty Expand Mac mini 2 TB replacement SSD. The Mac booted into macOS Setup Assistant.
+
+The restore installed macOS Sequoia 15.6.1 (24G90), took **10 minutes 55 seconds** excluding preparation and download, and completed all **133 reported checkpoints with result 0**.
+
+**[Read the technical procedure](docs/PROCEDURE.md)** · **[Inspect the documented result and source evidence](docs/VERIFIED-CASE.md)**
+
+This repository contains the generalized source for further technical work. The successful physical case used the original device-specific build; the generalized build still needs its own hardware validation.
+
+## How the two repositories fit together
+
+| Repository | Purpose |
+| --- | --- |
+| This repository: `DSSA-Mac-mini-M4-Restore` | Main entry point: generalized source, build instructions, technical procedure and selected evidence of the successful case. |
+| [Original restore archive](https://github.com/SteinOA/DSSA-restorekit-macmini-m4) | Original device-specific executable, detailed operational records and history of the successful attempt. |
+
+The main evidence is included here, with references to exact files and a fixed revision of the original archive. Readers do not need access to that archive to read the procedure or the included evidence. Archive links require access while that repository is private.
 
 **Security review required:** dependency scans report known advisory matches. Read the [actual scan results and remaining work](docs/SECURITY-REVIEW-2026-10-25.md) before building or distributing a new customer release.
 
@@ -10,23 +25,35 @@
 
 The [supplier's DIY guide](https://expandmacmini.com/pages/diy-guide) warns that the procedure erases all data on the Mac mini and that data on the original SSD will be inaccessible after replacement and completion of the restore. Do not rely on reinstalling the original SSD as a backup or as a way to recover Apple Account details.
 
-Before opening the Mac, the supplier instructs the owner to know the exact Apple Account email address and to sign out in System Settings. Confirm privately that you can sign in to that account; never send passwords to the supplier, repository, or chat.
+Before opening the Mac, the supplier instructs the owner to know the exact Apple Account email address and to sign out in System Settings. Confirm privately that you can sign in to that account; never send passwords to the supplier or include them in the repository.
 
 [Apple explains Activation Lock and how to disable it](https://support.apple.com/en-ie/102541): turn off Find My Mac in System Settings → your name → iCloud → See All → Find My Mac, authenticating yourself when requested. Activation Lock is separate from FileVault disk encryption. The cited supplier guide does not state that FileVault must be disabled. SSD replacement and this restore tooling cannot bypass Activation Lock.
 
-Complete these checks before shutting down and dismantling the Mac. This documentation update does not change any account, encryption, or security setting.
+Complete these checks before shutting down and dismantling the Mac.
 
-Public engineering evaluation, maintained by **Stein Aune / DSSA**.
+Engineering source and documentation, maintained by **Stein Aune / DSSA**.
 
-**Supplier review: [Start here](docs/START-HERE.md).** This guide gives the reading order, build path, remaining hardware-pilot prerequisites and the steps needed for a beginner-facing Windows application. The intended customer is an ordinary Windows PC owner; this source handover is not yet that finished application.
+## For developers and technically experienced users
 
-A Mac mini M4 (2024, Mac16,10) with an empty **2 TB SSD expansion module from Expand Mac mini / Fyde Innovations LTD** was successfully restored directly from a Windows x64 PC to **macOS Sequoia 15.6.1, build 24G90**. The Mac subsequently booted into Setup Assistant and its owner began language and user setup.
+**[Start here](docs/START-HERE.md)** for the reading order and the path from source review to an operator-assisted hardware test. The detailed engineering documentation is retained:
 
-The successful restore took **10 minutes 55 seconds**, excluding preparation and firmware download. It returned exit code 0 and completed 133 reported restore checkpoints without a nonzero result. See [the verified case](docs/VERIFIED-CASE.md) and [the compact evidence record](evidence/verified-case.json).
+| Document | What it covers |
+| --- | --- |
+| [Technical procedure](docs/PROCEDURE.md) | Preparation, firmware verification, target/driver prerequisites, DFU, CLI invocation, outcome checks and cleanup. |
+| [Build instructions](docs/BUILD.md) | MSYS2 UCRT64, Rust GNU host toolchain, native build configuration, release build command and pure-data tests. |
+| [Technical notes](docs/TECHNICAL-NOTES.md) | Apple-native USB drivers, PID1905 WinUSB transport, native C mux routing, identity parsing and USB-mode transitions. |
+| [Validation](docs/VALIDATION.md) | Which executable or source revision was tested, compiler/runtime coverage, guard tests and the limits of each result. |
+| [Verified hardware case](docs/VERIFIED-CASE.md) | Machine, storage module, Apple Devices version, firmware, restore outcome and cleanup from the successful case. |
+| [Engineering evidence](evidence/engineering-validation.json) | Source blob IDs, executable hash, build/test exit codes and recorded toolchain findings. |
+| [Guided Windows package](docs/STORAGE-TEST-AND-USER-PACKAGE.md) | The proposed user-facing application and the separate post-restore storage measurements. |
+
+The generalized CLI takes an explicit controller ECID and target SoC ECID for each run; the operator must verify that both belong to the same Mac. Read the build instructions and technical notes before attempting a hardware test. Automatic target discovery and driver deployment/cleanup are still development tasks.
+
+A future Windows wizard would guide less experienced users through the same sequence. The technical source, evidence and build instructions remain useful independently of that interface.
 
 ## What is being shared
 
-This is a public source package for technical evaluation, including review by the SSD supplier. It builds on [RestoreKit](https://github.com/fcjr/restorekit) and the libimobiledevice stack. DSSA's work addresses the Windows USB-mode transitions, strict restore identity handling and native private-mux connection used in this particular case. Existing upstream work and licenses are retained.
+This source package supports technical evaluation by developers, experienced users and SSD suppliers. It builds on [RestoreKit](https://github.com/fcjr/restorekit) and the libimobiledevice stack. DSSA's work addresses the Windows USB-mode transitions, strict restore identity handling and native private-mux connection used in this particular case. Existing upstream work and licenses are retained.
 
 - `engine/`: flattened source, including the required native libraries.
 - `docs/TECHNICAL-NOTES.md`: the fixes and their limits.
@@ -43,7 +70,7 @@ Target: **Mac mini M4, Mac16,10**, with the firmware version above. M4 Pro, Mac 
 
 This is an engineering pilot, not a consumer installer. It does not include a ready-to-install driver package, a signing certificate, a private key, a firmware image or the original personalized executable. Windows driver deployment, cleanup after interruptions and first-use behavior on other PCs still need product testing. Read the technical notes before running any restore command: restore erases the target Mac.
 
-The source and documentation are publicly available. The original device-specific archive remains private. Public availability does not make this a validated consumer release. There is no automatic release or publication workflow.
+The original device-specific build and operational history are maintained in a separate archive. This repository contains the generalized source and compact evidence. There is no automatic release or publication workflow.
 
 ## Credits and licensing
 

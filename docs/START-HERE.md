@@ -1,16 +1,18 @@
-# Start here — supplier evaluation
+# Start here — technical evaluation
 
 ## What you are receiving
 
-This is an engineering handover for Expand Mac mini. The intended end user is an ordinary Windows PC owner who has fitted a compatible replacement storage module to a Mac mini M4 and needs to restore macOS without the USB-driver failures encountered in this case.
+This guide is for developers, technically experienced users and SSD suppliers evaluating the Windows restore implementation. The intended end user is an ordinary Windows PC owner who has fitted a compatible replacement storage module to a Mac mini M4 and needs to restore macOS without the USB-driver failures encountered in this case.
 
-**Supplier source package:** this public repository.
-**Original case archive:** retained separately by the owner; includes the original device-restricted executable and operational history.
+**Generalized source package:** this repository.
+**Original case archive:** [DSSA-restorekit-macmini-m4](https://github.com/SteinOA/DSSA-restorekit-macmini-m4), containing the original device-restricted executable and operational history. Selected results and source references are included in this repository, so archive access is not required to read the evidence.
 **Beginner-facing application:** a requested next deliverable, not an existing validated installer.
+
+**Practical reading path:** follow [PROCEDURE.md](PROCEDURE.md) for the complete documented sequence, then use [BUILD.md](BUILD.md) and [TECHNICAL-NOTES.md](TECHNICAL-NOTES.md) for implementation details. The procedure identifies the two unresolved hardware prerequisites rather than presenting them as automated features.
 
 ## 1. Understand the demonstrated result
 
-Read [the verified case](VERIFIED-CASE.md). One physical Mac mini M4 (Mac16,10), fitted with the owner's Expand Mac mini 2 TB module, was restored from Windows to macOS 15.6.1 / 24G90. The restore completed in 10 minutes 55 seconds, excluding preparation and download. The owner confirmed Setup Assistant.
+Read [the verified case and its evidence](VERIFIED-CASE.md), including the recorded result from Stein Aune's restore and the extract of all 133 completed checkpoints. One physical Mac mini M4 (Mac16,10), fitted with the owner's Expand Mac mini 2 TB module, was restored from Windows to macOS 15.6.1 / 24G90. The restore completed in 10 minutes 55 seconds, excluding preparation and download. The owner confirmed Setup Assistant.
 
 Read [validation scope](VALIDATION.md) before interpreting any test result. The generalized revision builds and passes the documented software checks, but has not completed a physical restore on a second Mac. Other storage modules, capacities, firmware versions or Mac models are not validated here.
 
@@ -35,7 +37,7 @@ Start with the pure-data tests and benign CLI checks. No physical restore is par
 
 ## 4. Decide whether an operator-assisted hardware pilot can proceed
 
-Use a supplier-owned Mac mini M4 (Mac16,10), a confirmed compatible module, a suitable USB data cable and a Windows test PC with the reviewed Apple driver prerequisites. Protect any needed data before the test: Restore erases the target Mac.
+Use a Mac mini M4 (Mac16,10) that you own or are authorized to restore, a confirmed compatible module, a suitable USB data cable and a Windows test PC with the reviewed Apple driver prerequisites. Protect any needed data before the test: Restore erases the target Mac.
 
 Two items are still engineering prerequisites, not beginner instructions:
 1. A reviewed, consented PID_1905 driver-deployment and cleanup plan for that Windows PC.
@@ -43,7 +45,7 @@ Two items are still engineering prerequisites, not beginner instructions:
 
 Do not guess ECIDs or borrow another device's identity. Do not disable Windows security, weaken identity checks or bypass Activation Lock. Read the CLI's restore help and use the explicitly supported local IPSW for the evaluation.
 
-If either prerequisite is unresolved, stop at the build/review stage. This guide deliberately does not invent an unchecked end-user restore command.
+Both prerequisites must be resolved before a hardware restore. The build instructions and CLI help describe the generalized interface; the driver lifecycle and identity pairing require operator review.
 
 ## 5. Record the hardware result
 
@@ -63,6 +65,6 @@ Before promising plug-and-play behavior:
 
 Compatibility with other suitable replacement modules is plausible but unproven; test each added combination. This does not imply that generic PC M.2 SSDs fit the proprietary Mac module connector.
 
-## Public access and feedback
+## Technical feedback
 
-Source and documentation can be read without a repository invitation. Return non-sensitive findings against the exact revision reviewed. Keep device identities, credentials, raw logs and sensitive security reports out of public issues; follow SECURITY.md for private reporting. The original device-specific archive remains private.
+Return non-sensitive findings against the exact revision reviewed. Include the relevant build or test result and distinguish software checks from physical restore outcomes. Keep device identities, credentials, raw logs and sensitive security reports out of public issues; follow [SECURITY.md](../SECURITY.md) for private reporting. The original device-specific build and operational history are maintained separately.
