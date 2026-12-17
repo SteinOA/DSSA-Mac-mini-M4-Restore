@@ -92,7 +92,9 @@ jobs:
                       summary.append(f"  - Vulnerability: {advisory['id']} ({finding['package']['name']})")
                   for kind, findings in report.get("warnings", {}).items():
                       for finding in findings:
-                          summary.append(f"  - Warning ({kind}): {finding['advisory']['id']} ({finding['package']['name']})")
+                          # A yanked crate is reported with no advisory.
+                          label = (finding.get("advisory") or {}).get("id") or finding["package"]["version"]
+                          summary.append(f"  - Warning ({kind}): {label} ({finding['package']['name']})")
               except (ValueError, KeyError, TypeError):
                   summary.append("  - Audit JSON could not be interpreted; review required.")
                   failed = True
